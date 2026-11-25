@@ -44,7 +44,6 @@ export const redWordAudio = sqliteTable(
       .default(sql`(CURRENT_TIMESTAMP)`)
       .notNull(),
     updatedAt: numeric().notNull(),
-    exampleField: text(),
   },
   (table) => [uniqueIndex('RedWordAudio_wordId_voice_key').on(table.wordId, table.voice)],
 );
