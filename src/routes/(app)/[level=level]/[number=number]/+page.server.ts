@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { db } from '#lib/utils/DrizzleClient.ts';
-import { redWord, wordLevel } from '#lib/server/db/tables.ts';
+import { redWord, wordLevel } from '#lib/server/db/schema.ts';
 import { eq, inArray } from 'drizzle-orm';
 import { VERCEL_ENV, TURSO_DB_URL, TURSO_DB_TOKEN } from '$app/env/private';
 

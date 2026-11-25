@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { db } from '#lib/utils/DrizzleClient.ts';
-import { redWord } from '#lib/server/db/tables.ts';
+import { redWord } from '#lib/server/db/schema.ts';
 import { count } from 'drizzle-orm';
 
 export const load: PageServerLoad = async ({ url }) => {
