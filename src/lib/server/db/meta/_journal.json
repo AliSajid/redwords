@@ -15,6 +15,13 @@
       "when": 1726252021832,
       "tag": "1726252021_clever_meteorite",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795656052260,
+      "tag": "1795656052_happy_sinister_six",
+      "breakpoints": true
     }
   ]
 }
