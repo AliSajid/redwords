@@ -36,8 +36,8 @@
     "@sveltejs/adapter-cloudflare": "^8.0.0",
     "@sveltejs/kit": "^3.0.0",
     "@sveltejs/vite-plugin-svelte": "^7.0.0",
-    "@types/eslint__js": "^8.42.3",
     "@types/eslint-plugin-tailwindcss": "^3.17.0",
+    "@types/eslint__js": "^8.42.3",
     "@types/node": "^24.19.2",
     "@typescript-eslint/eslint-plugin": "^8.72.1",
     "@typescript-eslint/parser": "^8.72.1",
@@ -70,6 +70,7 @@
     "@aws-sdk/client-polly": "^3.654.0",
     "@aws-sdk/credential-providers": "^3.654.0",
     "@libsql/client": "^0.18.0",
+    "better-auth": "^1.7.28",
     "drizzle-orm": "^0.45.4",
     "eslint-plugin-drizzle": "^0.2.3"
   },
