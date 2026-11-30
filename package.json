@@ -20,7 +20,7 @@
     "db:push": "dotenv -e .env.development -- drizzle-kit push",
     "db:migrate": "dotenv -e .env.development -- drizzle-kit migrate",
     "db:studio": "dotenv -e .env.development -- drizzle-kit studio",
-    "db:seed": "dotenv -e .env.development -- node --experimental-strip-types scripts/seed-admin.ts"
+    "db:seed": "mise run db:seed"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261104.1",
