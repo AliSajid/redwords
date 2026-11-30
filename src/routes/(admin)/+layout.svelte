@@ -1,11 +1,21 @@
 <script lang="ts">
+  import { goto } from '$app/navigation';
   import Footer from '#lib/components/Footer.svelte';
   import Header from '#lib/components/Header.svelte';
+  import { authClient } from '#lib/auth-client.ts';
   interface Props {
     children?: import('svelte').Snippet;
   }
 
   let { children }: Props = $props();
+
+  let loggingOut = $state(false);
+
+  async function handleLogout() {
+    loggingOut = true;
+    await authClient.signOut();
+    goto('/');
+  }
 </script>
 
 <Header />
@@ -19,6 +29,7 @@
         <li><a href="/admin/words/new">Add Words</a></li>
       </ul>
     </nav>
+    <button type="button" onclick={handleLogout} disabled={loggingOut} aria-busy={loggingOut}> Sign Out </button>
   </aside>
   <main>
     {@render children?.()}
