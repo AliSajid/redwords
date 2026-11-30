@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Seed the admin user into the database"
+set -euo pipefail
+
+dotenv -e .env.development -- node --experimental-strip-types .mise/tasks/db/seed.ts "$@"
