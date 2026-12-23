@@ -19,9 +19,13 @@ if (!secret) {
   console.error('BETTER_AUTH_SECRET is not set. Run with `dotenv -e .env.development --`.');
   process.exit(1);
 }
+if (!process.env.ADMIN_PASSWORD) {
+  console.error('ADMIN_PASSWORD is not set. Set a nonempty bootstrap password, e.g. `ADMIN_PASSWORD=... mise run db:seed`.');
+  process.exit(1);
+}
 
 const adminEmail = (process.env.ADMIN_EMAIL ?? 'admin@redwords.local').toLowerCase();
-const adminPassword = process.env.ADMIN_PASSWORD ?? 'admin12345';
+const adminPassword = process.env.ADMIN_PASSWORD!;
 const adminName = process.env.ADMIN_NAME ?? 'Administrator';
 
 const client = createClient({ url: dbUrl, authToken: dbToken });
