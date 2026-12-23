@@ -18,5 +18,8 @@ test-results/
 *.db
 *.db-journal
 
+# Ignore the OMO files
+.omo/
+
 # Unignore necessary files
 !lib/

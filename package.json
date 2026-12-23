@@ -13,6 +13,7 @@
     "lint": "prettier --check . --plugin 'prettier-plugin-svelte' && eslint .",
     "format": "prettier . --write . --plugin 'prettier-plugin-svelte'",
     "test:integration": "playwright test",
+    "test:smoke": "playwright test --config playwright.smoke.config.ts",
     "test:unit": "vitest",
     "release": "semantic-release",
     "db:introspect": "dotenv -e .env.development -- drizzle-kit introspect",
