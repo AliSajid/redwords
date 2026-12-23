@@ -1,3 +1,11 @@
+CREATE TABLE `WordLevel` (
+  `id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+  `levelName` text NOT NULL,
+  `createdAt` numeric DEFAULT (CURRENT_TIMESTAMP) NOT NULL,
+  `updatedAt` numeric NOT NULL,
+  `levelDisplayName` text NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE `RedWord` (
   `id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
   `word` text NOT NULL,
@@ -5,14 +13,6 @@ CREATE TABLE `RedWord` (
   `createdAt` numeric DEFAULT (CURRENT_TIMESTAMP) NOT NULL,
   `updatedAt` numeric NOT NULL,
   FOREIGN KEY (`levelId`) REFERENCES `WordLevel`(`id`) ON UPDATE cascade ON DELETE restrict
-);
---> statement-breakpoint
-CREATE TABLE `WordLevel` (
-  `id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
-  `levelName` text NOT NULL,
-  `createdAt` numeric DEFAULT (CURRENT_TIMESTAMP) NOT NULL,
-  `updatedAt` numeric NOT NULL,
-  `levelDisplayName` text NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE `RedWordAudio` (
