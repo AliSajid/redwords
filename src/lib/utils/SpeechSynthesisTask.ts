@@ -1,7 +1,7 @@
 import type SpeechSynthesisTaskDBInput from '#lib/types/SpeechSynthesisTaskDBInput.ts';
 import { db } from '#lib/utils/DrizzleClient.ts';
 import { and, eq } from 'drizzle-orm';
-import { redWord, redWordAudio, wordLevel } from '#lib/server/db/tables.ts';
+import { redWord, redWordAudio, wordLevel } from '#lib/server/db/schema.ts';
 
 export const saveSpeechToDatabase = async (speechSynthesisTaskInput: SpeechSynthesisTaskDBInput) => {
   const { word, level, voice, speechSynthesisTask } = speechSynthesisTaskInput;

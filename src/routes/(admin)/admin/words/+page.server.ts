@@ -1,10 +1,10 @@
 import type { PageServerLoad } from './$types';
 import { db } from '#lib/utils/DrizzleClient.ts';
-import { redWord } from '#lib/server/db/tables.ts';
+import { redWord } from '#lib/server/db/schema.ts';
 import { count } from 'drizzle-orm';
 
 export const load: PageServerLoad = async ({ url }) => {
-  const limit: number = parseInt('10');
+  const limit: number = parseInt(url.searchParams.get('limit') || '10');
   const offset: number = parseInt(url.searchParams.get('offset') || '0');
 
   const wordList = await db.query.redWord

@@ -6,4 +6,10 @@ export const variables = defineEnvVars({
   VERCEL_ENV: { schema: (input) => input ?? '' },
   TURSO_DB_URL: { schema: (input) => input ?? '' },
   TURSO_DB_TOKEN: { schema: (input) => input ?? '' },
+  BETTER_AUTH_SECRET: { schema: (input) => input ?? '' },
+  BETTER_AUTH_URL: { schema: (input) => input ?? '' },
+  GITHUB_CLIENT_ID: { schema: (input) => input ?? '' },
+  GITHUB_CLIENT_SECRET: { schema: (input) => input ?? '' },
+  GOOGLE_CLIENT_ID: { schema: (input) => input ?? '' },
+  GOOGLE_CLIENT_SECRET: { schema: (input) => input ?? '' },
 });

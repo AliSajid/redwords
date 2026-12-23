@@ -1,0 +1,35 @@
+---
+name: Auth Smoke Tests
+
+on:
+  push:
+    branches: [main, next]
+  pull_request:
+    branches: [main, next]
+  workflow_dispatch:
+
+jobs:
+  Auth-Smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the Repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: 'false'
+      - name: Install toolchain via mise
+        uses: jdx/mise-action@v5
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Cache pnpm store
+        uses: actions/cache@v6
+        with:
+          path: ~/.local/share/pnpm/store
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Ensure playwright has the latest browser binaries
+        run: pnpm exec playwright install --with-deps
+      - name: Run auth smoke tests
+        run: pnpm run test:smoke
