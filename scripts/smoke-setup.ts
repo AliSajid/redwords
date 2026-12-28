@@ -36,6 +36,10 @@ function resetDatabase() {
 }
 
 async function main() {
+  if (!dbUrl.startsWith('file:')) {
+    console.error('Smoke setup only runs against a local file database. Refusing remote TURSO_DB_URL.');
+    process.exit(1);
+  }
   resetDatabase();
 
   const client = createClient({ url: dbUrl, authToken: dbToken });
@@ -66,10 +70,9 @@ async function main() {
       console.log(`Admin already exists: ${found.email} (role: ${found.role}).`);
       return;
     }
-    console.log(`User ${found.email} exists but is not admin. Promoting to admin...`);
-    await db.update(user).set({ role: 'admin' }).where(eq(user.id, found.id));
-    console.log(`Promoted ${found.email} to admin.`);
-    return;
+    console.error(`Refusing to promote existing non-admin account ${found.email} to admin.`);
+    console.error('A non-admin user already registered this email. Delete the account or choose a different ADMIN_EMAIL.');
+    process.exit(1);
   }
 
   console.log(`Creating admin user ${adminEmail}...`);
