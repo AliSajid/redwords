@@ -20,7 +20,9 @@ if (!secret) {
   process.exit(1);
 }
 if (!process.env.ADMIN_PASSWORD) {
-  console.error('ADMIN_PASSWORD is not set. Set a nonempty bootstrap password, e.g. `ADMIN_PASSWORD=... mise run db:seed`.');
+  console.error(
+    'ADMIN_PASSWORD is not set. Set a nonempty bootstrap password, e.g. `ADMIN_PASSWORD=... mise run db:seed`.',
+  );
   process.exit(1);
 }
 
@@ -55,7 +57,9 @@ async function main() {
       return;
     }
     console.error(`Refusing to promote existing non-admin account ${found.email} to admin.`);
-    console.error('A non-admin user already registered this email. Delete the account or choose a different ADMIN_EMAIL.');
+    console.error(
+      'A non-admin user already registered this email. Delete the account or choose a different ADMIN_EMAIL.',
+    );
     process.exit(1);
   }
 
@@ -76,7 +80,7 @@ async function main() {
   await db.update(user).set({ role: 'admin' }).where(eq(user.email, adminEmail));
 
   console.log(`Admin user created: ${result.user.email} (id: ${result.user.id}).`);
-  console.log(`Login with: ${adminEmail} / ${adminPassword}`);
+  console.log(`Login with: ${adminEmail}`);
 }
 
 main().catch((err) => {
