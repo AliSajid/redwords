@@ -72,9 +72,7 @@ async function main() {
     await client.execute(stmt);
   }
 
-  const tables = await client.execute(
-    "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name",
-  );
+  const tables = await client.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name");
   console.log('TABLES:', tables.rows.map((r) => r.name).join(', '));
 
   const userCols = await client.execute('PRAGMA table_info(user)');
