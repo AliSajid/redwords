@@ -1,6 +1,6 @@
-amends "package://github.com/jdx/hk/releases/download/v1.58.1/hk@1.58.1#/Config.pkl"
+amends "hk:/Config.pkl"
 
-import "package://github.com/jdx/hk/releases/download/v1.58.1/hk@1.58.1#/Builtins.pkl"
+import "hk:/Builtins.pkl"
 
 /// Fails (exit 1) and prints file:line for every line matching a Perl regex.
 local function perlForbid(flags: String, pattern: String, label: String): Step = new Step {
