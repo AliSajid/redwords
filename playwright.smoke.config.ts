@@ -17,7 +17,7 @@ const config: PlaywrightTestConfig = {
       GOOGLE_CLIENT_SECRET: 'smoke',
     },
   },
-  testDir: 'tests',
+  testDir: 'smoke',
   testMatch: /auth\.spec\.ts/,
 };
 
