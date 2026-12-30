@@ -104,9 +104,7 @@
       "indexes": {
         "account_userId_idx": {
           "name": "account_userId_idx",
-          "columns": [
-            "user_id"
-          ],
+          "columns": ["user_id"],
           "isUnique": false
         }
       },
@@ -115,12 +113,8 @@
           "name": "account_user_id_user_id_fk",
           "tableFrom": "account",
           "tableTo": "user",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -172,9 +166,7 @@
       "indexes": {
         "RedWord_word_key": {
           "name": "RedWord_word_key",
-          "columns": [
-            "word"
-          ],
+          "columns": ["word"],
           "isUnique": true
         }
       },
@@ -183,12 +175,8 @@
           "name": "RedWord_levelId_WordLevel_id_fk",
           "tableFrom": "RedWord",
           "tableTo": "WordLevel",
-          "columnsFrom": [
-            "levelId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["levelId"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "cascade"
         }
@@ -247,10 +235,7 @@
       "indexes": {
         "RedWordAudio_wordId_voice_key": {
           "name": "RedWordAudio_wordId_voice_key",
-          "columns": [
-            "wordId",
-            "voice"
-          ],
+          "columns": ["wordId", "voice"],
           "isUnique": true
         }
       },
@@ -259,12 +244,8 @@
           "name": "RedWordAudio_wordId_RedWord_id_fk",
           "tableFrom": "RedWordAudio",
           "tableTo": "RedWord",
-          "columnsFrom": [
-            "wordId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["wordId"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "cascade"
         }
@@ -338,16 +319,12 @@
       "indexes": {
         "session_token_unique": {
           "name": "session_token_unique",
-          "columns": [
-            "token"
-          ],
+          "columns": ["token"],
           "isUnique": true
         },
         "session_userId_idx": {
           "name": "session_userId_idx",
-          "columns": [
-            "user_id"
-          ],
+          "columns": ["user_id"],
           "isUnique": false
         }
       },
@@ -356,12 +333,8 @@
           "name": "session_user_id_user_id_fk",
           "tableFrom": "session",
           "tableTo": "user",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -429,9 +402,7 @@
       "indexes": {
         "user_email_unique": {
           "name": "user_email_unique",
-          "columns": [
-            "email"
-          ],
+          "columns": ["email"],
           "isUnique": true
         }
       },
@@ -491,9 +462,7 @@
       "indexes": {
         "verification_identifier_idx": {
           "name": "verification_identifier_idx",
-          "columns": [
-            "identifier"
-          ],
+          "columns": ["identifier"],
           "isUnique": false
         }
       },
@@ -545,9 +514,7 @@
       "indexes": {
         "WordLevel_levelName_key": {
           "name": "WordLevel_levelName_key",
-          "columns": [
-            "levelName"
-          ],
+          "columns": ["levelName"],
           "isUnique": true
         }
       },
@@ -568,3 +535,4 @@
     "indexes": {}
   }
 }
+
