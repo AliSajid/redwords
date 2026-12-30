@@ -1,8 +1,11 @@
 [tools]
-node = "24.22.2"
+node = "26.15.1"
 "npm:dotenv-cli" = "11.1.0"
 yamllint = "1.38.0"
-markdownlint-cli2 = "0.24.0"
+
 gitleaks = "8.30.1"
-cspell = "10.4.1"
-typos = "1.52.2"
+cspell = "10.7.0"
+typos = "1.53.0"
+pnpm = "12.31.0"
+hk = "2.19.0"
+"npm:markdownlint-cli" = "latest"
