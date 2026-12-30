@@ -65,12 +65,12 @@ local lint_steps = new Mapping<String, Step> {
   // Spelling (no hk builtin for codespell; same tool, same args as before)
   ["typos"] = (Builtins.typos) {
     types = List("text")
-    exclude = List("pnpm-lock.yaml")
+    exclude = List("pnpm-lock.yaml", ".codespellignore")
   }
 
   // Secrets
   ["detect-private-key"] = Builtins.detect_private_key
-  ["gitleaks"] = Builtins.gitleaks_staged
+  ["gitleaks"] = Builtins.gitleaks
 
   // Project
   ["eslint"] {
