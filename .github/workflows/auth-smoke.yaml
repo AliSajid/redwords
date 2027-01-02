@@ -15,7 +15,7 @@ jobs:
       - name: Checkout the Repository
         uses: actions/checkout@v7
         with:
-          persist-credentials: 'false'
+          persist-credentials: "false"
       - name: Install toolchain via mise
         uses: jdx/mise-action@v5
       - name: Setup pnpm
@@ -32,4 +32,7 @@ jobs:
       - name: Ensure playwright has the latest browser binaries
         run: pnpm exec playwright install --with-deps
       - name: Run auth smoke tests
+        env:
+          AWS_S3_BUCKET_NAME: ""
+          AWS_REDWORD_ROLE_ARN: ""
         run: pnpm run test:smoke
